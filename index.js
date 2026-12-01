@@ -391,9 +391,7 @@ class QuartzInstance extends InstanceBase {
 				break
 
 			case MessageType.UNKNOWN:
-				if (this.config.verbose) {
-					this.log('debug', `Unknown message: ${message.raw}`)
-				}
+				this.logVerbose(`Unknown message: ${message.raw}`)
 				break
 		}
 	}
@@ -504,9 +502,7 @@ class QuartzInstance extends InstanceBase {
 			[`dst_${destination}_lock_state`]: label,
 		})
 
-		if (this.config.verbose) {
-			this.log('debug', `Lock status: Dest ${destination} = ${label} (${status})`)
-		}
+		this.logVerbose(`Lock status: Dest ${destination} = ${label} (${status})`)
 
 		this.checkFeedbacks('destination_locked')
 	}
@@ -536,12 +532,11 @@ class QuartzInstance extends InstanceBase {
 			this._updateCrosspointVariable(level, destination, source)
 		}
 
-		// Always log route changes for audit trail in professional environments
-		// This captures both our own commands and external changes (panels, other controllers)
-		const levelStr = levels.join('')
-		const destName = this._getDestinationName(destination)
-		const srcName = this._getSourceName(source)
-		this.log('info', `Route: ${srcName} -> ${destName} (Level ${levelStr})`)
+		if (this.config.verbose) {
+			const destName = this._getDestinationName(destination)
+			const srcName = this._getSourceName(source)
+			this.log('debug', `Route: ${srcName} -> ${destName} (Level ${levels.join('')})`)
+		}
 
 		// Trigger feedback check for any feedbacks monitoring this route
 		this.checkFeedbacks()
@@ -563,9 +558,7 @@ class QuartzInstance extends InstanceBase {
 			return
 		}
 
-		if (this.config.verbose) {
-			this.log('debug', `Acknowledge with data: ${message.data}`)
-		}
+		this.logVerbose(`Acknowledge with data: ${message.data}`)
 
 		// Try to parse as interrogate response: {level}{dest},{src}
 		// Example: V001,005 means dest 1 has source 5 on level V
@@ -601,9 +594,7 @@ class QuartzInstance extends InstanceBase {
 			// Update Companion variables to reflect current routing
 			this._updateCrosspointVariable(level, destination, source)
 
-			if (this.config.verbose) {
-				this.log('debug', `Interrogate: Dest ${destination} = Source ${source} (Level ${level})`)
-			}
+			this.logVerbose(`Interrogate: Dest ${destination} = Source ${source} (Level ${level})`)
 		}
 
 		this.checkFeedbacks()
@@ -658,9 +649,7 @@ class QuartzInstance extends InstanceBase {
 			return
 		}
 
-		if (this.config.verbose) {
-			this.log('debug', `Router error reply: ${message.raw}`)
-		}
+		this.logVerbose(`Router error reply: ${message.raw}`)
 
 		this._protocolErrorCount++
 		if (this._protocolErrorTimer) {
@@ -747,7 +736,7 @@ class QuartzInstance extends InstanceBase {
 	 * @returns {void}
 	 */
 	onConnected() {
-		this.log('info', 'Refreshing data from router')
+		this.logVerbose('Refreshing data from router')
 		this._listRoutesSupported = null // reconnect may land on different hardware
 		this._listRoutesProbePromise = null // discard any probe still pending from the previous connection
 		this._lastProtocolErrorBurst = null
@@ -816,8 +805,7 @@ class QuartzInstance extends InstanceBase {
 				this._probeInFlight = false
 				this._listRoutesSupported = supported
 				this._listRoutesProbePromise = null
-				this.log(
-					'info',
+				this.logVerbose(
 					`Crosspoint polling: .L ${supported ? 'is supported — batching enabled' : 'not supported — using .I'}`,
 				)
 				resolve(supported)

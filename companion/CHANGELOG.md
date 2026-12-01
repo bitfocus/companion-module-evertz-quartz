@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Level System config stores level letters instead of `8` / `16` / `magnum`. Existing configs are converted automatically.
 - **Take** with a blank Levels field uses the configured Level System, and the Take preset now leaves it blank, so Take follows Level System changes. Existing Take buttons keep their stored levels.
 - Help documents connecting through an Evertz MAGNUM control system.
+- Routine activity (route changes, routes and locks sent, Take selections, connection setup) is only logged with **Verbose Logging** on. Connection changes, warnings, errors and fired salvos are still logged.
 
 ### Fixed
 

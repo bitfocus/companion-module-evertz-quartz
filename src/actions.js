@@ -183,7 +183,7 @@ module.exports = {
 				let destination = action.options.dst
 				self.setSelectedDestination(destination)
 
-				self.log('info', `Selected Destination for Take: ${destination}`)
+				self.logVerbose(`Selected Destination for Take: ${destination}`)
 			},
 		}
 
@@ -204,7 +204,7 @@ module.exports = {
 				let source = action.options.src
 				self.setSelectedSource(source)
 
-				self.log('info', `Selected Source for Take: ${source}`)
+				self.logVerbose(`Selected Source for Take: ${source}`)
 			},
 		}
 

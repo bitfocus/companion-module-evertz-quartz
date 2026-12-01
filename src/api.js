@@ -26,6 +26,19 @@ const { isDestinationLocked } = require('./constants')
  */
 module.exports = {
 	/**
+	 * Logs a debug line only when Verbose Logging is on. Buttons records
+	 * module debug lines like any other level, so routine activity goes here.
+	 *
+	 * @param {string} message - Log message
+	 * @returns {void}
+	 */
+	logVerbose(message) {
+		if (this.config.verbose) {
+			this.log('debug', message)
+		}
+	},
+
+	/**
 	 * Initializes the TCP connection to the router
 	 *
 	 * Creates a new TCP socket, sets up event handlers, and attempts
@@ -178,9 +191,7 @@ module.exports = {
 	_handleData(data) {
 		const self = this
 
-		if (self.config.verbose) {
-			self.log('debug', `Received raw data: ${data.toString('utf-8')}`)
-		}
+		self.logVerbose(`Received raw data: ${data.toString('utf-8')}`)
 
 		// Pass data to protocol parser (handled in index.js)
 		if (self.parser) {
@@ -233,9 +244,7 @@ module.exports = {
 		}
 
 		// Log if verbose
-		if (self.config.verbose) {
-			self.log('debug', `Sending command: ${command.replace(/\r/g, '\\r')}`)
-		}
+		self.logVerbose(`Sending command: ${command.replace(/\r/g, '\\r')}`)
 
 		// Send command
 		const sendBuffer = Buffer.from(command, 'latin1')
@@ -270,7 +279,7 @@ module.exports = {
 			throw new Error(msg)
 		}
 
-		self.log('info', `Route sent: ${routeDesc}`)
+		self.logVerbose(`Route sent: ${routeDesc}`)
 	},
 
 	/**
@@ -344,7 +353,7 @@ module.exports = {
 			throw new Error(msg)
 		}
 
-		self.log('info', `${desc} sent`)
+		self.logVerbose(`${desc} sent`)
 
 		// Optimistically update local state when controllers omit .BA
 		if (typeof self._handleLockStatus === 'function') {

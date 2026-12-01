@@ -74,7 +74,7 @@ Crosspoint variables update in real-time when routes change from any source (Com
 | **Polling Interval**            | How often to refresh names and crosspoints (seconds)                                                                                                                 |
 | **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                                                                                                          |
 | **Level System**                | Video Only (default), 8 Level, 16 Level, MAGNUM (26 levels), or type the level letters to track (e.g. `VAB`, `VD`) — controls which levels get variables and polling |
-| **Verbose Logging**             | Log all sent and received data for troubleshooting                                                                                                                   |
+| **Verbose Logging**             | Log routes, selections, and all sent and received data for troubleshooting                                                                                           |
 
 Source and destination names refresh automatically on connection and at the polling interval. Crosspoint state also updates in real-time via router notifications.
 
