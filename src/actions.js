@@ -48,8 +48,7 @@ module.exports = {
 			callback: async function (action) {
 				let options = action.options
 				let salvo = await self.parseVariablesInString(options.salvo)
-				let command = `.F${salvo}`
-				self.sendCommand(command)
+				await self.sendSalvoCommand(salvo)
 			},
 		}
 

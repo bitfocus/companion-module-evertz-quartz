@@ -274,6 +274,35 @@ module.exports = {
 	},
 
 	/**
+	 * Sends a fire salvo command with required success/failure logging.
+	 *
+	 * Throws when the salvo ID isn't a number or the command cannot be sent.
+	 *
+	 * @async
+	 * @param {string} salvo - Salvo ID
+	 * @returns {Promise<void>}
+	 */
+	async sendSalvoCommand(salvo) {
+		const self = this
+		const salvoId = String(salvo).trim()
+
+		if (!/^\d+$/.test(salvoId)) {
+			const msg = `Fire salvo failed: invalid salvo ID "${salvoId}"`
+			self.log('error', msg)
+			throw new Error(msg)
+		}
+
+		const sent = await self.sendCommand(`.F${salvoId}`)
+		if (!sent) {
+			const msg = `Fire salvo failed: salvo ${salvoId}`
+			self.log('error', msg)
+			throw new Error(msg)
+		}
+
+		self.log('info', `Salvo ${salvoId} fired`)
+	},
+
+	/**
 	 * Sends a lock/unlock/toggle command with required success/failure logging.
 	 *
 	 * Quartz format is `.BL{dest}` / `.BU{dest}` (no comma).
