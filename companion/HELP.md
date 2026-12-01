@@ -1,16 +1,16 @@
-## Evertz Quartz Router Module
+## Evertz Quartz Protocol
 
-A module for controlling Evertz routers with the Quartz protocol (including EQX and EQT series routers).
+Control Evertz routers with the Quartz protocol, either directly or through a MAGNUM control system.
 
 ### Setup
 
-Enter the IP address and TCP port in the module config. The default port is 23, but other ports may be configured on your device—check your device manual and configuration settings.
+Enter the IP address and TCP port in the module config: the router's, or the MAGNUM server's when routing through MAGNUM. The default port is 23, but other ports may be configured on your device—check your device manual and configuration settings.
 
 Source and destination numbers are defined within the Quartz interface, so they may differ from EQX crosspoint numbers.
 
 ### Levels
 
-The legal levels are V,A,B,C,D,E,F,G in 8 level systems and V,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O in 16 level systems. MAGNUM based control systems support up to 26 legal levels: V,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,W,X,Y,Z.
+Quartz levels are named by letter. The legal levels are V,A,B,C,D,E,F,G in 8 level systems and V,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O in 16 level systems. When controlled through MAGNUM, up to 26 levels are available: V,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,W,X,Y,Z.
 
 Multiple levels can be set at once. For example, `VABC` routes video and the first 3 audio levels together.
 
@@ -65,16 +65,16 @@ Crosspoint variables update in real-time when routes change from any source (Com
 
 ### Config Options
 
-| Option                          | Description                                                                                                                                              |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **IP Address**                  | Router IP address                                                                                                                                        |
-| **Port**                        | TCP port (default 23)                                                                                                                                    |
-| **Max Destinations**            | Set to match your router configuration                                                                                                                   |
-| **Max Sources**                 | Set to match your router configuration                                                                                                                   |
-| **Polling Interval**            | How often to refresh names and crosspoints (seconds)                                                                                                     |
-| **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                                                                                              |
-| **Level System**                | Video Only (default), 8 Level, 16 Level, MAGNUM, or type the level letters to track (e.g. `VAB`, `VD`) — controls which levels get variables and polling |
-| **Verbose Logging**             | Log all sent and received data for troubleshooting                                                                                                       |
+| Option                          | Description                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **IP Address**                  | Router or MAGNUM server IP address                                                                                                                                   |
+| **Port**                        | TCP port (default 23)                                                                                                                                                |
+| **Max Destinations**            | Set to match your router configuration                                                                                                                               |
+| **Max Sources**                 | Set to match your router configuration                                                                                                                               |
+| **Polling Interval**            | How often to refresh names and crosspoints (seconds)                                                                                                                 |
+| **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                                                                                                          |
+| **Level System**                | Video Only (default), 8 Level, 16 Level, MAGNUM (26 levels), or type the level letters to track (e.g. `VAB`, `VD`) — controls which levels get variables and polling |
+| **Verbose Logging**             | Log all sent and received data for troubleshooting                                                                                                                   |
 
 Source and destination names refresh automatically on connection and at the polling interval. Crosspoint state also updates in real-time via router notifications.
 
@@ -86,7 +86,7 @@ Levels in the selected **Level System** that the router doesn't have are detecte
 
 ### Salvo IDs
 
-To view salvo IDs on MAGNUM systems without downloading the config file, visit:
+To view salvo IDs on a MAGNUM control system without downloading the config file, visit:
 
 ```
 http://[MAGNUM_IP]/magnum/controls/listPreset
