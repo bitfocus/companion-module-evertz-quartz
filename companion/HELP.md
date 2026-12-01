@@ -61,20 +61,20 @@ The module exposes variables for use in button text and triggers:
 | **Source Routed to Destination**          | True when the source is routed to the destination on any tracked level        |
 | **Source Routed to Selected Destination** | True when the source is routed to the currently selected destination for Take |
 
-Crosspoint variables update in real-time when routes change from any source (Companion, panels, other controllers). Which levels get variables is set by the Level System config (8 / 16 / MAGNUM); the video level is always included. Turning **Expose Crosspoint Variables** off removes all `xpt_*` variables, including `xpt_v_*`, to reduce variable count on large routers. Source/destination name and lock-state variables are always available.
+Crosspoint variables update in real-time when routes change from any source (Companion, panels, other controllers). Which levels get variables is set by the Level System config (Video Only / 8 / 16 / MAGNUM, or level letters typed in); the video level is always included. Turning **Expose Crosspoint Variables** off removes all `xpt_*` variables, including `xpt_v_*`, to reduce variable count on large routers. Source/destination name and lock-state variables are always available.
 
 ### Config Options
 
-| Option                          | Description                                                                    |
-| ------------------------------- | ------------------------------------------------------------------------------ |
-| **IP Address**                  | Router IP address                                                              |
-| **Port**                        | TCP port (default 23)                                                          |
-| **Max Destinations**            | Set to match your router configuration                                         |
-| **Max Sources**                 | Set to match your router configuration                                         |
-| **Polling Interval**            | How often to refresh names and crosspoints (seconds)                           |
-| **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                    |
-| **Level System**                | 8 Level, 16 Level, or MAGNUM — controls which levels get variables and polling |
-| **Verbose Logging**             | Log all sent and received data for troubleshooting                             |
+| Option                          | Description                                                                                                                                              |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **IP Address**                  | Router IP address                                                                                                                                        |
+| **Port**                        | TCP port (default 23)                                                                                                                                    |
+| **Max Destinations**            | Set to match your router configuration                                                                                                                   |
+| **Max Sources**                 | Set to match your router configuration                                                                                                                   |
+| **Polling Interval**            | How often to refresh names and crosspoints (seconds)                                                                                                     |
+| **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                                                                                              |
+| **Level System**                | Video Only (default), 8 Level, 16 Level, MAGNUM, or type the level letters to track (e.g. `VAB`, `VD`) — controls which levels get variables and polling |
+| **Verbose Logging**             | Log all sent and received data for troubleshooting                                                                                                       |
 
 Source and destination names refresh automatically on connection and at the polling interval. Crosspoint state also updates in real-time via router notifications.
 
@@ -82,7 +82,7 @@ Source and destination names refresh automatically on connection and at the poll
 
 **"Router rejected N commands (.E)"** — the router answered some queries with an error. This usually means **Max Destinations** or **Max Sources** is set higher than the router's size. Turn on **Verbose Logging** to see which commands get rejected.
 
-Levels in the selected **Level System** that the router doesn't have are detected on connect and aren't polled. Choose a smaller Level System to remove their `xpt_*` variables.
+Levels in the selected **Level System** that the router doesn't have are detected on connect and aren't polled. Choose a smaller Level System to remove their `xpt_*` variables; **Video Only** tracks just the V level, for routers or ports that only carry one layer.
 
 ### Salvo IDs
 

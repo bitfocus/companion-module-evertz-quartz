@@ -14,7 +14,6 @@
  */
 
 const { combineRgb } = require('@companion-module/base')
-const { parseLevelsConfig } = require('./constants')
 
 module.exports = {
 	/**
@@ -154,9 +153,7 @@ module.exports = {
 			},
 			steps: [
 				{
-					down: [
-						{ actionId: 'take', options: { levels: parseLevelsConfig(self.config.xpt_levels).join('') } },
-					],
+					down: [{ actionId: 'take', options: { levels: '' } }],
 					up: [],
 				},
 			],

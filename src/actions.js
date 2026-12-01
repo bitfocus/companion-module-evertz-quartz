@@ -218,14 +218,16 @@ module.exports = {
 					id: 'levels',
 					label: 'Levels:',
 					width: 6,
-					default: parseLevelsConfig(self.config.xpt_levels).join(''),
-					required: true,
+					default: '',
+					tooltip: 'Leave blank to use the Level System from the connection config',
 					useVariables: true,
 				},
 			],
 			callback: async function (action) {
 				let options = action.options
-				let levels = await self.parseVariablesInString(options.levels)
+				let levels =
+					(await self.parseVariablesInString(options.levels ?? '')).trim() ||
+					parseLevelsConfig(self.config.xpt_levels).join('')
 				let dst = self.getVariableValue('dst')
 				let src = self.getVariableValue('src')
 
