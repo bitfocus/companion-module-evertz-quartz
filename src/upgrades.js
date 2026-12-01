@@ -1,4 +1,4 @@
-const { DEFAULT_XPT_LEVEL_SYSTEM } = require('./constants')
+const { LEGACY_XPT_LEVEL_IDS, LEGACY_XPT_LEVEL_SYSTEM } = require('./constants')
 
 module.exports = [
 	function (_context, _props) {
@@ -23,7 +23,7 @@ module.exports = [
 		return {
 			updatedConfig: {
 				...config,
-				xpt_levels: DEFAULT_XPT_LEVEL_SYSTEM,
+				xpt_levels: LEGACY_XPT_LEVEL_SYSTEM,
 			},
 			updatedActions: [],
 			updatedFeedbacks: [],
@@ -51,6 +51,26 @@ module.exports = [
 		return {
 			updatedConfig: null,
 			updatedActions,
+			updatedFeedbacks: [],
+		}
+	},
+	function (_context, props) {
+		// xpt_levels now stores level letters rather than a level-system id ('8', '16', 'magnum')
+		const config = props.config
+		if (!config || !Object.hasOwn(LEGACY_XPT_LEVEL_IDS, config.xpt_levels)) {
+			return {
+				updatedConfig: null,
+				updatedActions: [],
+				updatedFeedbacks: [],
+			}
+		}
+
+		return {
+			updatedConfig: {
+				...config,
+				xpt_levels: LEGACY_XPT_LEVEL_IDS[config.xpt_levels],
+			},
+			updatedActions: [],
 			updatedFeedbacks: [],
 		}
 	},

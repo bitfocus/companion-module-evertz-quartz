@@ -16,36 +16,49 @@
 const VALID_LEVELS = 'VABCDEFGHIJKLMNOPQRSTUWXYZ'
 
 /**
- * Config dropdown IDs for router level systems.
+ * Preset level systems, as the level letters stored in xpt_levels. The
+ * dropdown also accepts any other letters typed in (e.g. `VAB`).
  *
  * @readonly
  * @enum {string}
  */
 const XptLevelSystem = {
-	EIGHT: '8',
-	SIXTEEN: '16',
-	MAGNUM: 'magnum',
+	VIDEO: 'V',
+	EIGHT: 'VABCDEFG',
+	SIXTEEN: 'VABCDEFGHIJKLMNO',
+	MAGNUM: VALID_LEVELS,
 }
 
 /**
- * Level characters for each router level system.
+ * xpt_levels values from before it stored level letters, mapped to the letters
+ * they stand for. Only used by the upgrade script that converts them.
  *
  * @readonly
  * @type {Object.<string, string>}
  */
-const XPT_LEVEL_SETS = {
-	[XptLevelSystem.EIGHT]: 'VABCDEFG',
-	[XptLevelSystem.SIXTEEN]: 'VABCDEFGHIJKLMNO',
-	[XptLevelSystem.MAGNUM]: 'VABCDEFGHIJKLMNOPQRSTUWXYZ',
+const LEGACY_XPT_LEVEL_IDS = {
+	8: XptLevelSystem.EIGHT,
+	16: XptLevelSystem.SIXTEEN,
+	magnum: XptLevelSystem.MAGNUM,
 }
 
 /**
- * Default level system for variable tracking / interrogation.
+ * Default level system for new connections.
  *
  * @readonly
  * @type {string}
  */
-const DEFAULT_XPT_LEVEL_SYSTEM = XptLevelSystem.EIGHT
+const DEFAULT_XPT_LEVEL_SYSTEM = XptLevelSystem.VIDEO
+
+/**
+ * Level system for connections created before xpt_levels existed, and the
+ * fallback for an unrecognised xpt_levels value. Kept at 8 levels so existing
+ * connections behave as they always have.
+ *
+ * @readonly
+ * @type {string}
+ */
+const LEGACY_XPT_LEVEL_SYSTEM = XptLevelSystem.EIGHT
 
 /**
  * Dropdown choices for the xpt_levels config field.
@@ -54,6 +67,7 @@ const DEFAULT_XPT_LEVEL_SYSTEM = XptLevelSystem.EIGHT
  * @type {{ id: string, label: string }[]}
  */
 const XPT_LEVEL_CHOICES = [
+	{ id: XptLevelSystem.VIDEO, label: 'Video Only (V)' },
 	{ id: XptLevelSystem.EIGHT, label: '8 Level (V,A–G)' },
 	{ id: XptLevelSystem.SIXTEEN, label: '16 Level (V,A–O)' },
 	{ id: XptLevelSystem.MAGNUM, label: 'MAGNUM (26 Level)' },
@@ -62,21 +76,14 @@ const XPT_LEVEL_CHOICES = [
 /**
  * Resolves configured level system into unique valid level characters.
  *
- * Accepts dropdown IDs (`8`, `16`, `magnum`) or a legacy raw levels string.
+ * xpt_levels holds level letters, either a preset's or typed in (e.g. `VAB`).
+ * The Buttons XY middleware reads xpt_levels itself and resolves it the same way.
  *
  * @param {string|undefined|null} levelsConfig - Config value from xpt_levels
  * @returns {string[]} Level characters (e.g. ['V', 'A', 'B', 'C'])
  */
 function parseLevelsConfig(levelsConfig) {
-	if (levelsConfig && XPT_LEVEL_SETS[levelsConfig]) {
-		return XPT_LEVEL_SETS[levelsConfig].split('')
-	}
-
-	// Legacy freeform strings (e.g. 'VABC') — keep working if present in old configs
-	const raw =
-		typeof levelsConfig === 'string' && levelsConfig.length > 0
-			? levelsConfig.toUpperCase()
-			: XPT_LEVEL_SETS[DEFAULT_XPT_LEVEL_SYSTEM]
+	const raw = typeof levelsConfig === 'string' && levelsConfig.length > 0 ? levelsConfig.toUpperCase() : ''
 
 	const seen = new Set()
 	const levels = []
@@ -89,7 +96,7 @@ function parseLevelsConfig(levelsConfig) {
 		levels.push(ch)
 	}
 
-	return levels.length > 0 ? levels : XPT_LEVEL_SETS[DEFAULT_XPT_LEVEL_SYSTEM].split('')
+	return levels.length > 0 ? levels : LEGACY_XPT_LEVEL_SYSTEM.split('')
 }
 
 /**
@@ -119,8 +126,9 @@ function getXptVariableLevels(config) {
 module.exports = {
 	VALID_LEVELS,
 	XptLevelSystem,
-	XPT_LEVEL_SETS,
+	LEGACY_XPT_LEVEL_IDS,
 	DEFAULT_XPT_LEVEL_SYSTEM,
+	LEGACY_XPT_LEVEL_SYSTEM,
 	XPT_LEVEL_CHOICES,
 	parseLevelsConfig,
 	getXptVariableLevels,

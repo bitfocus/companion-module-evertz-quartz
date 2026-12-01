@@ -26,6 +26,19 @@ const { isDestinationLocked } = require('./constants')
  */
 module.exports = {
 	/**
+	 * Logs a debug line only when Verbose Logging is on. Buttons records
+	 * module debug lines like any other level, so routine activity goes here.
+	 *
+	 * @param {string} message - Log message
+	 * @returns {void}
+	 */
+	logVerbose(message) {
+		if (this.config.verbose) {
+			this.log('debug', message)
+		}
+	},
+
+	/**
 	 * Initializes the TCP connection to the router
 	 *
 	 * Creates a new TCP socket, sets up event handlers, and attempts
@@ -270,7 +283,36 @@ module.exports = {
 			throw new Error(msg)
 		}
 
-		self.log('info', `Route sent: ${routeDesc}`)
+		self.logVerbose(`Route sent: ${routeDesc}`)
+	},
+
+	/**
+	 * Sends a fire salvo command with required success/failure logging.
+	 *
+	 * Throws when the salvo ID isn't a number or the command cannot be sent.
+	 *
+	 * @async
+	 * @param {string} salvo - Salvo ID
+	 * @returns {Promise<void>}
+	 */
+	async sendSalvoCommand(salvo) {
+		const self = this
+		const salvoId = String(salvo).trim()
+
+		if (!/^\d+$/.test(salvoId)) {
+			const msg = `Fire salvo failed: invalid salvo ID "${salvoId}"`
+			self.log('error', msg)
+			throw new Error(msg)
+		}
+
+		const sent = await self.sendCommand(`.F${salvoId}`)
+		if (!sent) {
+			const msg = `Fire salvo failed: salvo ${salvoId}`
+			self.log('error', msg)
+			throw new Error(msg)
+		}
+
+		self.log('info', `Salvo ${salvoId} fired`)
 	},
 
 	/**
@@ -315,7 +357,7 @@ module.exports = {
 			throw new Error(msg)
 		}
 
-		self.log('info', `${desc} sent`)
+		self.logVerbose(`${desc} sent`)
 
 		// Optimistically update local state when controllers omit .BA
 		if (typeof self._handleLockStatus === 'function') {

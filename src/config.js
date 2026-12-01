@@ -146,6 +146,9 @@ module.exports = {
 				width: 4,
 				default: DEFAULT_XPT_LEVEL_SYSTEM,
 				choices: XPT_LEVEL_CHOICES,
+				allowCustom: true,
+				regex: '/^[A-Za-z]+$/',
+				tooltip: 'Pick a preset, or type the level letters to track, e.g. V or VAB',
 			},
 			{
 				type: 'static-text',

@@ -48,8 +48,7 @@ module.exports = {
 			callback: async function (action) {
 				let options = action.options
 				let salvo = await self.parseVariablesInString(options.salvo)
-				let command = `.F${salvo}`
-				self.sendCommand(command)
+				await self.sendSalvoCommand(salvo)
 			},
 		}
 
@@ -184,7 +183,7 @@ module.exports = {
 				let destination = action.options.dst
 				self.setSelectedDestination(destination)
 
-				self.log('info', `Selected Destination for Take: ${destination}`)
+				self.logVerbose(`Selected Destination for Take: ${destination}`)
 			},
 		}
 
@@ -205,7 +204,7 @@ module.exports = {
 				let source = action.options.src
 				self.setSelectedSource(source)
 
-				self.log('info', `Selected Source for Take: ${source}`)
+				self.logVerbose(`Selected Source for Take: ${source}`)
 			},
 		}
 
@@ -218,14 +217,16 @@ module.exports = {
 					id: 'levels',
 					label: 'Levels:',
 					width: 6,
-					default: parseLevelsConfig(self.config.xpt_levels).join(''),
-					required: true,
+					default: '',
+					tooltip: 'Leave blank to use the Level System from the connection config',
 					useVariables: true,
 				},
 			],
 			callback: async function (action) {
 				let options = action.options
-				let levels = await self.parseVariablesInString(options.levels)
+				let levels =
+					(await self.parseVariablesInString(options.levels ?? '')).trim() ||
+					parseLevelsConfig(self.config.xpt_levels).join('')
 				let dst = self.getVariableValue('dst')
 				let src = self.getVariableValue('src')
 
