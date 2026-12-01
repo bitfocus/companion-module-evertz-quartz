@@ -191,7 +191,9 @@ module.exports = {
 	_handleData(data) {
 		const self = this
 
-		self.logVerbose(`Received raw data: ${data.toString('utf-8')}`)
+		if (self.config.verbose) {
+			self.log('debug', `Received raw data: ${data.toString('utf-8')}`)
+		}
 
 		// Pass data to protocol parser (handled in index.js)
 		if (self.parser) {
@@ -244,7 +246,9 @@ module.exports = {
 		}
 
 		// Log if verbose
-		self.logVerbose(`Sending command: ${command.replace(/\r/g, '\\r')}`)
+		if (self.config.verbose) {
+			self.log('debug', `Sending command: ${command.replace(/\r/g, '\\r')}`)
+		}
 
 		// Send command
 		const sendBuffer = Buffer.from(command, 'latin1')
