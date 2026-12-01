@@ -77,6 +77,23 @@ const PROTOCOL_ERROR_BURST_WINDOW = 1000
  */
 
 /**
+ * Builds choices for IDs 1..count, reusing entries from `previous` (which carry
+ * router names) and labelling the rest with just their ID until a name arrives.
+ *
+ * @param {number|undefined} count - Router size from config
+ * @param {ChoiceEntry[]} previous - Current choices
+ * @returns {ChoiceEntry[]}
+ */
+function buildNumberedChoices(count, previous) {
+	const known = new Map(previous.map((entry) => [entry.id, entry]))
+	const choices = []
+	for (let id = 1; id <= (count || 16); id++) {
+		choices.push(known.get(String(id)) ?? { id: String(id), label: `[${id}]` })
+	}
+	return choices
+}
+
+/**
  * Evertz Quartz Router Control Module
  *
  * Main module class that handles all interaction between Companion
@@ -110,13 +127,13 @@ class QuartzInstance extends InstanceBase {
 		 * Available destinations for dropdown choices
 		 * @type {ChoiceEntry[]}
 		 */
-		this.CHOICES_DESTINATIONS = [{ id: '0', label: 'No Destinations Loaded' }]
+		this.CHOICES_DESTINATIONS = []
 
 		/**
 		 * Available sources for dropdown choices
 		 * @type {ChoiceEntry[]}
 		 */
-		this.CHOICES_SOURCES = [{ id: '0', label: 'No Sources Loaded' }]
+		this.CHOICES_SOURCES = []
 
 		/**
 		 * Current crosspoint state - maps destination to source per level
@@ -279,11 +296,28 @@ class QuartzInstance extends InstanceBase {
 		// Initialize TCP connection
 		this.initConnection()
 
+		this._initChoices()
+
 		// Initialize Companion definitions
 		this.initActions()
 		this.initFeedbacks()
 		this.initVariables()
 		this.initPresets()
+	}
+
+	/**
+	 * Fills the destination and source choices with one entry per ID up to the
+	 * configured router size, keeping names already received.
+	 *
+	 * Saved actions and feedbacks are validated against these choices, so every
+	 * ID has to be present before the router's names arrive.
+	 *
+	 * @private
+	 * @returns {void}
+	 */
+	_initChoices() {
+		this.CHOICES_DESTINATIONS = buildNumberedChoices(this.config.max_destinations, this.CHOICES_DESTINATIONS)
+		this.CHOICES_SOURCES = buildNumberedChoices(this.config.max_sources, this.CHOICES_SOURCES)
 	}
 
 	/**
@@ -662,11 +696,6 @@ class QuartzInstance extends InstanceBase {
 	 * @returns {boolean} True when the list changed
 	 */
 	_updateChoiceList(list, entry, _type) {
-		// Remove placeholder if present
-		if (list.length === 1 && list[0].id === '0') {
-			list.length = 0
-		}
-
 		// Find existing entry
 		const existingIndex = list.findIndex((e) => e.id === entry.id)
 
@@ -1077,12 +1106,9 @@ class QuartzInstance extends InstanceBase {
 	 */
 	_getDestinationName(id) {
 		const entry = this.CHOICES_DESTINATIONS.find((e) => e.id === String(id))
-		if (entry && entry.id !== '0') {
-			const match = entry.label.match(/^\[\d+\]\s*(.*)$/)
-			const name = match ? match[1] : entry.label
-			return `${name} (${id})`
-		}
-		return `Dest ${id}`
+		const match = entry?.label.match(/^\[\d+\]\s*(.*)$/)
+		const name = match ? match[1] : entry?.label
+		return name ? `${name} (${id})` : `Dest ${id}`
 	}
 
 	/**
@@ -1111,7 +1137,7 @@ class QuartzInstance extends InstanceBase {
 	 */
 	_getSourceLabel(id) {
 		const entry = this.CHOICES_SOURCES.find((e) => e.id === String(id))
-		if (!entry || entry.id === '0') {
+		if (!entry) {
 			return ''
 		}
 

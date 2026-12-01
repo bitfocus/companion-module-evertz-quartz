@@ -32,112 +32,102 @@ module.exports = {
 		const colorBlue = combineRgb(0, 0, 200)
 		const colorYellow = combineRgb(200, 200, 0)
 
-		// Names haven't loaded from the router yet - nothing useful to build presets from
-		const hasSources = self.CHOICES_SOURCES[0].id !== '0'
-		const hasDestinations = self.CHOICES_DESTINATIONS[0].id !== '0'
-
-		if (hasSources) {
-			for (const source of self.CHOICES_SOURCES) {
-				presets[`select_source_${source.id}`] = {
-					type: 'button',
-					category: 'Sources',
-					name: `Select Source: ${source.label}`,
-					style: {
-						text: source.label,
-						size: 'auto',
-						color: colorWhite,
-						bgcolor: colorBlack,
+		for (const source of self.CHOICES_SOURCES) {
+			presets[`select_source_${source.id}`] = {
+				type: 'button',
+				category: 'Sources',
+				name: `Select Source: ${source.label}`,
+				style: {
+					text: source.label,
+					size: 'auto',
+					color: colorWhite,
+					bgcolor: colorBlack,
+				},
+				steps: [
+					{
+						down: [{ actionId: 'set_source_take', options: { src: source.id } }],
+						up: [],
 					},
-					steps: [
-						{
-							down: [{ actionId: 'set_source_take', options: { src: source.id } }],
-							up: [],
+				],
+				feedbacks: [
+					{
+						feedbackId: 'selected_source',
+						options: { src: source.id },
+						style: {
+							color: colorWhite,
+							bgcolor: colorBlue,
 						},
-					],
-					feedbacks: [
-						{
-							feedbackId: 'selected_source',
-							options: { src: source.id },
-							style: {
-								color: colorWhite,
-								bgcolor: colorBlue,
-							},
+					},
+					{
+						feedbackId: 'source_routed_to_selected_destination',
+						options: { src: source.id },
+						style: {
+							color: colorWhite,
+							bgcolor: colorGreen,
 						},
-						{
-							feedbackId: 'source_routed_to_selected_destination',
-							options: { src: source.id },
-							style: {
-								color: colorWhite,
-								bgcolor: colorGreen,
-							},
-						},
-					],
-				}
+					},
+				],
 			}
 		}
 
-		if (hasDestinations) {
-			for (const destination of self.CHOICES_DESTINATIONS) {
-				presets[`select_destination_${destination.id}`] = {
-					type: 'button',
-					category: 'Destinations',
-					name: `Select Destination: ${destination.label}`,
-					style: {
-						text: destination.label,
-						size: 'auto',
-						color: colorWhite,
-						bgcolor: colorBlack,
+		for (const destination of self.CHOICES_DESTINATIONS) {
+			presets[`select_destination_${destination.id}`] = {
+				type: 'button',
+				category: 'Destinations',
+				name: `Select Destination: ${destination.label}`,
+				style: {
+					text: destination.label,
+					size: 'auto',
+					color: colorWhite,
+					bgcolor: colorBlack,
+				},
+				steps: [
+					{
+						down: [{ actionId: 'set_destination_take', options: { dst: destination.id } }],
+						up: [],
 					},
-					steps: [
-						{
-							down: [{ actionId: 'set_destination_take', options: { dst: destination.id } }],
-							up: [],
+				],
+				feedbacks: [
+					{
+						feedbackId: 'selected_destination',
+						options: { dst: destination.id },
+						style: {
+							color: colorWhite,
+							bgcolor: colorYellow,
 						},
-					],
-					feedbacks: [
-						{
-							feedbackId: 'selected_destination',
-							options: { dst: destination.id },
-							style: {
-								color: colorWhite,
-								bgcolor: colorYellow,
-							},
-						},
-					],
-				}
+					},
+				],
 			}
 		}
 
-		if (hasDestinations) {
-			for (const destination of self.CHOICES_DESTINATIONS) {
-				presets[`toggle_lock_${destination.id}`] = {
-					type: 'button',
-					category: 'Locks',
-					name: `Toggle Lock: ${destination.label}`,
-					style: {
-						text: `Lock\\n${destination.label}`,
-						size: 'auto',
-						color: colorWhite,
-						bgcolor: colorBlack,
+		for (const destination of self.CHOICES_DESTINATIONS) {
+			presets[`toggle_lock_${destination.id}`] = {
+				type: 'button',
+				category: 'Locks',
+				name: `Toggle Lock: ${destination.label}`,
+				style: {
+					text: `Lock\\n${destination.label}`,
+					size: 'auto',
+					color: colorWhite,
+					bgcolor: colorBlack,
+				},
+				steps: [
+					{
+						down: [{ actionId: 'lock_destination', options: { dst: destination.id, lock: 'T' } }],
+						up: [],
 					},
-					steps: [
-						{
-							down: [{ actionId: 'lock_destination', options: { dst: destination.id, lock: 'T' } }],
-							up: [],
+				],
+				feedbacks: [
+					{
+						feedbackId: 'destination_locked',
+						options: { dst: destination.id },
+						style: {
+							color: colorWhite,
+							bgcolor: colorRed,
+							text: `Unlock\\n${destination.label}`,
 						},
-					],
-					feedbacks: [
-						{
-							feedbackId: 'destination_locked',
-							options: { dst: destination.id },
-							style: {
-								color: colorWhite,
-								bgcolor: colorRed,
-								text: `Unlock\\n${destination.label}`,
-							},
-						},
-					],
-				}
+					},
+				],
 			}
 		}
 

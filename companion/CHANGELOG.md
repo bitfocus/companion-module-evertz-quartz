@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Fire Salvo** now logs each salvo fired and reports an invalid salvo ID or a failed send
+- Destination and source dropdowns list every ID up to Max Destinations / Max Sources from startup, so saved actions and feedbacks are no longer rejected as invalid before the router's names arrive
 
 ## [3.1.1] - 2026-11-21
 
