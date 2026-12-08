@@ -15,6 +15,9 @@
 const { InstanceStatus, TCPHelper } = require('@companion-module/base')
 const { isDestinationLocked } = require('./constants')
 
+/** Idle time before TCP keepalive probes start, in milliseconds. */
+const TCP_KEEPALIVE_DELAY = 10000
+
 /**
  * Connection management methods
  *
@@ -70,6 +73,9 @@ module.exports = {
 
 		// Create new TCP socket
 		self.socket = new TCPHelper(self.config.host, self.config.port)
+		// TCPHelper enables keepalive with the OS default delay (~2 hours). Probe
+		// sooner so a dead link is noticed even when polling is off and nothing is sent.
+		self.socket._socket.setKeepAlive(true, TCP_KEEPALIVE_DELAY)
 
 		// Handle connection errors
 		self.socket.on('error', (error) => {
@@ -156,7 +162,7 @@ module.exports = {
 	 * Handles successful socket connection
 	 *
 	 * Updates status, triggers initial data fetch, and starts
-	 * polling at the configured interval.
+	 * polling at the configured interval (0 disables polling).
 	 *
 	 * @private
 	 * @returns {void}
@@ -171,11 +177,12 @@ module.exports = {
 		// Trigger initial data retrieval
 		self.onConnected()
 
-		// Start polling - convert seconds to milliseconds
-		const intervalMs = (self.config.pollInterval || 5) * 1000
-		self.INTERVAL = setInterval(() => {
-			self.poll()
-		}, intervalMs)
+		const pollInterval = self.config.pollInterval ?? 5
+		if (pollInterval > 0) {
+			self.INTERVAL = setInterval(() => {
+				self.poll()
+			}, pollInterval * 1000)
+		}
 	},
 
 	/**

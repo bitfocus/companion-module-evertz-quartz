@@ -71,12 +71,14 @@ Crosspoint variables update in real-time when routes change from any source (Com
 | **Port**                        | TCP port (default 23)                                                                                                                                                |
 | **Max Destinations**            | Set to match your router configuration                                                                                                                               |
 | **Max Sources**                 | Set to match your router configuration                                                                                                                               |
-| **Polling Interval**            | How often to refresh names and crosspoints (seconds)                                                                                                                 |
+| **Polling Interval**            | How often to refresh names and crosspoints (seconds, `0` disables polling)                                                                                           |
 | **Expose Crosspoint Variables** | Enable/disable all `xpt_*` variables (video level included)                                                                                                          |
 | **Level System**                | Video Only (default), 8 Level, 16 Level, MAGNUM (26 levels), or type the level letters to track (e.g. `VAB`, `VD`) — controls which levels get variables and polling |
 | **Verbose Logging**             | Log routes, selections, and all sent and received data for troubleshooting                                                                                           |
 
-Source and destination names refresh automatically on connection and at the polling interval. Crosspoint state also updates in real-time via router notifications.
+Source and destination names refresh automatically on connection and at the polling interval. Crosspoint and lock state also update in real-time via router notifications.
+
+Set **Polling Interval** to `0` to disable polling, e.g. when a MAGNUM system should only push updates. Names, crosspoints and locks are still read once on connect and after a router reset, and crosspoint and lock changes still arrive in real time, but renamed sources and destinations only show after a reconnect.
 
 ### Troubleshooting
 
