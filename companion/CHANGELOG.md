@@ -5,6 +5,13 @@ All notable changes to this module are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.3] - 2026-12-08
+
+### Changed
+
+- **Polling Interval** of `0` disables polling, keeping only real-time router notifications (plus the read on connect), for MAGNUM systems that shouldn't be polled.
+- TCP probes start after 10 seconds idle, so a dead connection is noticed even with polling disabled.
+
 ## [3.1.2] - 2026-12-01
 
 ### Added

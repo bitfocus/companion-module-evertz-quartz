@@ -3,7 +3,7 @@
  *
  * This module enables control of Evertz EQX series routers using the Quartz protocol.
  * It provides actions for routing, salvos, and destination locks, with support for
- * polling router state.
+ * polling router state (optional — real-time router notifications work without it).
  *
  * Architecture:
  * - index.js: Module lifecycle, state management, Companion integration

@@ -112,7 +112,7 @@ module.exports = {
 				label: 'Polling Interval (seconds)',
 				width: 3,
 				default: 5,
-				min: 1,
+				min: 0,
 				max: 60,
 				required: true,
 			},
@@ -121,7 +121,7 @@ module.exports = {
 				id: 'pollinginfo',
 				width: 9,
 				label: ' ',
-				value: 'Polling refreshes source/destination names and crosspoint state periodically. Crosspoints also update in real-time via router notifications.',
+				value: 'Set to 0 to disable. When disabled, crosspoints and locks still update in real-time via router notifications, but renamed sources/destinations only show after a reconnect.',
 			},
 			{
 				type: 'static-text',
