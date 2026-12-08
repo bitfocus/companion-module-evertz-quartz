@@ -110,6 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release: route by number and read name tables.
 
+[3.1.3]: https://github.com/bitfocus/companion-module-evertz-quartz/compare/v3.1.1...v3.1.3
 [3.1.2]: https://github.com/bitfocus/companion-module-evertz-quartz/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/bitfocus/companion-module-evertz-quartz/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/bitfocus/companion-module-evertz-quartz/compare/v3.0.0...v3.1.0
